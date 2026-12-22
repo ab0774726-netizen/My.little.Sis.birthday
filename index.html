@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17102f">
+<title>A Little Surprise for My Sister 💗</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500;600;700&display=swap');
+*{box-sizing:border-box} 
+:root{--pink:#ff79ad;--rose:#f7b4d0;--ink:#291b3d}
+body{margin:0;min-height:100vh;font-family:'DM Sans',sans-serif;background:#17102f;color:white;overflow-x:hidden}
+.screen{min-height:100svh;display:none;align-items:center;justify-content:center;padding:28px 18px;text-align:center;position:relative;overflow:hidden}
+.screen.active{display:flex;animation:fade .7s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(white 1px,transparent 1px),radial-gradient(#ffb6d3 1px,transparent 1px);background-size:70px 70px,110px 110px;background-position:0 0,30px 40px;opacity:.4}
+.panel{position:relative;z-index:1;width:min(100%,430px);padding:32px 22px;border-radius:28px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);box-shadow:0 20px 70px #08041480;backdrop-filter:blur(10px)}
+h1,h2{font-family:'Playfair Display',serif;font-weight:600;line-height:1.18;margin:12px 0}
+h1{font-size:clamp(34px,9vw,48px)}h2{font-size:32px}
+p{line-height:1.7;color:#f4eaf6;font-size:15px}
+.eyebrow{letter-spacing:3px;text-transform:uppercase;font-size:10px;color:#ffc3dc}
+button{border:0;border-radius:999px;padding:14px 24px;margin-top:18px;background:linear-gradient(100deg,#ff83b4,#ffc2d8);color:#4a203b;font-weight:700;font-size:14px;box-shadow:0 8px 25px #ff83b455;cursor:pointer}
+button:active{transform:scale(.97)}
+.envelope{font-size:88px;filter:drop-shadow(0 12px 18px #0005);animation:float 2.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(2deg)}}
+.small{font-size:12px;color:#d8c7e5}
+.cake{font-size:100px;margin:12px 0;filter:drop-shadow(0 12px 20px #0004)}
+.cakebtn{background:#fff0f6;color:#8e3c65}
+.letter{background:#fff8fb;color:#4b3141;border-radius:18px;padding:24px;text-align:left;box-shadow:0 12px 35px #0003}
+.letter p{color:#5b4352;font-size:15px}
+.letter h2{color:#a94772;font-size:29px;text-align:center}
+.heart{font-size:28px;color:#ff9fc4;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.2)}}
+.confetti{position:fixed;top:-15px;width:8px;height:13px;z-index:5;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.8}}
+.footer{font-size:11px;color:#cdbbda;margin-top:20px}
+
+.music-control{position:fixed;right:14px;bottom:14px;z-index:10;border:1px solid #ffffff55;
+background:#fff0f6;color:#783653;padding:11px 16px;margin:0;font-size:12px}
+</style>
+</head>
+<body>
+<button class="music-control" id="musicBtn" onclick="toggleMusic()">♫ Play birthday song</button>
+<section class="screen active" id="s1"><div class="stars"></div><div class="panel">
+<div class="eyebrow">A tiny surprise made with love</div><div class="envelope">💌</div>
+<h1>Hey, Sis!</h1><p>I made a little something for you.<br>It's not just a birthday wish… it's a whole surprise.</p>
+<button onclick="go(2)">Open your surprise ✨</button><div class="footer">Made especially for you ♡</div>
+</div></section>
+
+<section class="screen" id="s2"><div class="stars"></div><div class="panel">
+<div class="eyebrow">A little note for you</div><div class="envelope">✉️</div>
+<h2>There's something<br>for you...</h2><p>Take a deep breath and get ready.<br>Your special little moment is waiting.</p>
+<button onclick="go(3)">I'm ready 💗</button>
+</div></section>
+
+<section class="screen" id="s3"><div class="stars"></div><div class="panel">
+<div class="eyebrow">Step one</div><div style="font-size:65px">🙈</div>
+<h2>Close your eyes...</h2><p>Imagine your favourite song playing, tiny lights glowing, and everyone cheering for you.</p>
+<button onclick="go(4)">Okay, surprise me!</button>
+</div></section>
+
+<section class="screen" id="s4"><div class="stars"></div><div class="panel">
+<div class="eyebrow">Your birthday moment</div><div class="cake">🎂</div>
+<h1>Happy Birthday,<br>My Dear Sister!</h1><p>25 January is all about celebrating you. May your days be filled with laughter, love, confidence and beautiful surprises.</p>
+<button onclick="go(5)">Make a wish ⭐</button>
+</div></section>
+
+<section class="screen" id="s5"><div class="stars"></div><div class="panel">
+<div class="eyebrow">A wish just for you</div><div class="cake">🧁</div>
+<h2>Make the first wish ✨</h2><p>Think of something that makes your heart happy. This little moment is yours.</p>
+<button class="cakebtn" onclick="go(6); confetti()">Wish made! 🎉</button>
+</div></section>
+
+<section class="screen" id="s6"><div class="stars"></div><div class="panel">
+<div class="eyebrow">One last thing...</div><div style="font-size:70px">🧸💐</div>
+<h2>A little letter<br>for my little sister</h2><p>Some feelings are better written than spoken. I have a few words for you.</p>
+<button onclick="go(7)">Read my letter 💌</button>
+</div></section>
+
+<section class="screen" id="s7"><div class="stars"></div><div class="panel">
+<div class="letter"><div class="heart" style="text-align:center">♥</div><h2>Dear Sister,</h2>
+<p>Happy Birthday! my little sis. ❤️</p>
+<p>Thank you for being such a special part of my life. I hope this new year brings you endless happiness, good health, success and countless reasons to smile.</p>
+<p>Keep shining, keep believing in yourself, and never stop chasing the things that make you happy. No matter how much we tease each other, you'll always be an important person in my life.</p>
+<p>Wishing you the sweetest birthday and a wonderful year ahead!</p>
+<p style="text-align:right"><b>With lots of love,<br>Your sibling ♡</b></p></div>
+<button onclick="go(8)">One more surprise 🌷</button>
+</div></section>
+
+<section class="screen" id="s8"><div class="stars"></div><div class="panel">
+<div style="font-size:75px">🎀🌸🎂</div><div class="eyebrow">Made with love</div>
+<h1>Keep smiling,<br>Birthday Girl!</h1><p>May 25 January be the beginning of a beautiful new chapter.</p>
+<div class="heart">♥</div><button onclick="go(1)">Replay the surprise ↻</button>
+<div class="footer">A little webpage, a lot of love.</div>
+</div></section>
+<script>
+
+let musicOn=false, audioCtx=null, noteTimer=null, noteIndex=0;
+const birthdayMelody=[
+ [392,0.32],[392,0.32],[440,0.64],[392,0.64],[523,0.64],[494,1.1],
+ [392,0.32],[392,0.32],[440,0.64],[392,0.64],[587,0.64],[523,1.1],
+ [392,0.32],[392,0.32],[784,0.64],[659,0.64],[523,0.64],[494,0.64],[440,1.1],
+ [698,0.32],[698,0.32],[659,0.64],[523,0.64],[587,0.64],[523,1.2]
+];
+function playNext(){
+ if(!musicOn) return;
+ const [freq,duration]=birthdayMelody[noteIndex];
+ const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+ osc.type='sine';osc.frequency.value=freq;
+ gain.gain.setValueAtTime(0.0001,audioCtx.currentTime);
+ gain.gain.exponentialRampToValueAtTime(0.12,audioCtx.currentTime+0.025);
+ gain.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+duration*0.88);
+ osc.connect(gain);gain.connect(audioCtx.destination);
+ osc.start();osc.stop(audioCtx.currentTime+duration);
+ noteIndex=(noteIndex+1)%birthdayMelody.length;
+ noteTimer=setTimeout(playNext,duration*1000+60);
+}
+function toggleMusic(){
+ const btn=document.getElementById('musicBtn');
+ if(!musicOn){
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  audioCtx.resume();musicOn=true;noteIndex=0;btn.textContent='♫ Pause birthday song';playNext();
+ }else{
+  musicOn=false;clearTimeout(noteTimer);btn.textContent='♫ Play birthday song';
+ }
+}
+function go(n){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById('s'+n).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function confetti(){
+ const colors=['#ff83b4','#ffd166','#fff1f7','#b9a1ff','#8ce5d0'];
+ for(let i=0;i<75;i++){
+  const el=document.createElement('i');el.className='confetti';
+  el.style.left=Math.random()*100+'vw';el.style.background=colors[Math.floor(Math.random()*colors.length)];
+  el.style.animationDuration=(2+Math.random()*3)+'s';el.style.animationDelay=Math.random()*.8+'s';
+  el.style.transform='rotate('+Math.random()*360+'deg)';document.body.appendChild(el);
+  setTimeout(()=>el.remove(),6000);
+ }
+}
+</script>
+</body>
+</html>
